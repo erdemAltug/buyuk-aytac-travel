@@ -39,6 +39,7 @@ const STAY_OPTIONS: { value: StayChoice; label: string; desc: string }[] = [
 ];
 
 function formatPrice(price: number, discountRate?: number) {
+  if (!price || price <= 0) return 'Fiyat için iletişime geçin';
   const final =
     discountRate && discountRate > 0 ? price * (1 - discountRate / 100) : price;
   return new Intl.NumberFormat('tr-TR', {

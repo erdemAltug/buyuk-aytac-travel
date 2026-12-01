@@ -106,8 +106,8 @@ export default async function GAPTuruPage() {
           'image': tour.image,
           'url': `https://www.buyukaytactravel.com/tours/${tour.slug}`,
         },
-        'price': tour.price,
-        'priceCurrency': 'TRY',
+        // Fiyatı olmayan turda (0) fiyat yayınlama
+        ...(tour.price > 0 && { 'price': tour.price, 'priceCurrency': 'TRY' }),
       })),
     },
   };

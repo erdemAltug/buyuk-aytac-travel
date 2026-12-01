@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { formatTL } from '@/lib/tourUi';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -305,7 +306,7 @@ export default async function DestinationDetailPage({ params }: { params: Promis
                         <h4 className="font-semibold text-gray-900 text-sm">{tour.name}</h4>
                         <div className="flex justify-between items-center mt-1">
                           <span className="text-xs text-gray-600">{tour.duration}</span>
-                          <span className="text-sm font-bold text-blue-600">{tour.price.toLocaleString('tr-TR')} ₺</span>
+                          <span className="text-sm font-bold text-blue-600">{formatTL(tour.price)}</span>
                         </div>
                       </Link>
                     ))}
