@@ -1,5 +1,5 @@
 /**
- * Seferihisar Mandalina Festivali ve İzmir Turu — 28-29 Kasım 2026
+ * Seferihisar Mandalina Festivali ve İzmir Turu — 5-6 Aralık 2026
  * Kullanım: npm run add:tours -- seferihisar-mandalina-tour
  */
 
@@ -11,26 +11,26 @@ const LIST_PRICE = 6000;
 const SALE_PRICE = 5750;
 
 const seferihisarMandalinaTour = {
-  name: 'Seferihisar Mandalina Festivali ve İzmir Turu - 28-29 Kasım 2026',
+  name: 'Seferihisar Mandalina Festivali ve İzmir Turu - 5-6 Aralık 2026',
   description: `Mandalina kokuları eşliğinde Ege'de bir hafta sonu!
 
 Alaçatı • Çeşme • Seferihisar • İzmir • Tarihi Asansör • Konak • Saat Kulesi • Eski Foça
 2 gün 1 gece, İzmir merkezde yarım pansiyon konaklama.
 
-27 KASIM CUMA | HAREKET
+4 ARALIK CUMA | HAREKET
 Akşam saatlerinde Vize, Saray, Çerkezköy, Çorlu ve Tekirdağ'daki belirlenen buluşma noktalarından misafirlerimizi alarak yolculuğumuza başlıyoruz. İhtiyaç molaları eşliğinde Ege'ye doğru gece yolculuğumuzu sürdürüyoruz.
 
-28 KASIM CUMARTESİ | ALAÇATI – ÇEŞME – SEFERİHİSAR MANDALİNA FESTİVALİ
+5 ARALIK CUMARTESİ | ALAÇATI – ÇEŞME – SEFERİHİSAR MANDALİNA FESTİVALİ
 Yol üzerinde alacağımız kahvaltının (ekstra) ardından Alaçatı'ya ulaşıyoruz. Taş evleri, renkli kapıları ve kendine özgü sokaklarıyla Alaçatı'yı keşfediyor, serbest zamanda Ege atmosferinin tadını çıkarıyoruz. Ardından Çeşme merkezinde çarşı ve sahil çevresini geziyor, Çeşme Kalesi'ni dışarıdan görüyoruz.
 
 Günün ikinci yarısını Seferihisar Mandalina Festivali'ne ayırıyoruz. Rehberimizin bilgilendirmesinin ardından verilen serbest zamanda mandalina ve yöresel ürün stantlarını gezebilir, üreticilerden alışveriş yapabilir, festivalin o günkü etkinliklerine katılabilirsiniz. Öğle yemeği bu serbest zaman içinde ekstradır. Belirlenen saatte İzmir merkeze hareket ediyor, otelimize yerleşiyoruz. Akşam yemeği ve konaklama İzmir merkezdeki otelimizde.
 
-29 KASIM PAZAR | TARİHİ ASANSÖR – KONAK – SAAT KULESİ – ESKİ FOÇA
+6 ARALIK PAZAR | TARİHİ ASANSÖR – KONAK – SAAT KULESİ – ESKİ FOÇA
 Otelde kahvaltının ardından odalarımızı boşaltarak İzmir gezimize başlıyoruz. Dario Moreno Sokağı'ndaki kısa yürüyüşün ardından Tarihi Asansör'e geçiyor, yoğunluk ve işletme koşulları elverirse üst terastan İzmir Körfezi manzarasını izliyoruz. Ardından Konak Meydanı ve Saat Kulesi çevresini geziyoruz.
 
 Günün devamında Ege'nin keyifli sahil kasabalarından Eski Foça'yı keşfediyoruz. Limandaki tekneler, taş evler ve denize açılan sokaklar eşliğinde yürüyüşün ardından öğle yemeği, alışveriş ve dinlenme için serbest zaman veriyoruz (öğle yemeği ve kişisel harcamalar ekstradır). Belirlenen saatte dönüş yolculuğumuza başlıyor, misafirlerimizi aldığımız noktalara bırakarak bir sonraki BÜYÜK AYTAÇ TRAVEL gezisinde buluşmak üzere vedalaşıyoruz.`,
-  image: 'https://pub-dc66847235b3473b9931fb4d978b5bfe.r2.dev/tours/seferihisar-mandalina-28-29-kasim.jpeg',
-  slug: 'seferihisar-mandalina-festivali-ve-izmir-turu-28-29-kasim-2026',
+  image: 'https://pub-dc66847235b3473b9931fb4d978b5bfe.r2.dev/tours/seferihisar-mandalina-5-6-aralik-2026.jpg',
+  slug: 'seferihisar-mandalina-festivali-ve-izmir-turu-5-6-aralik-2026',
   duration: '2 Gün 1 Gece',
   price: LIST_PRICE,
   discountRate: Number((((LIST_PRICE - SALE_PRICE) / LIST_PRICE) * 100).toFixed(2)),
@@ -41,8 +41,8 @@ Günün devamında Ege'nin keyifli sahil kasabalarından Eski Foça'yı keşfedi
   isActive: true,
   isFeatured: true,
   isLastMinute: false,
-  startDate: new Date('2026-11-28'),
-  endDate: new Date('2026-11-29'),
+  startDate: new Date('2026-12-05'),
+  endDate: new Date('2026-12-06'),
   includedServices: [
     'Tur aracıyla gidiş-dönüş ulaşım ve program kapsamındaki transferler',
     'İzmir merkezdeki otelde 1 gece konaklama',
@@ -61,18 +61,18 @@ Günün devamında Ege'nin keyifli sahil kasabalarından Eski Foça'yı keşfedi
   ],
   program: [
     {
-      day: '27 Kasım Cuma',
+      day: '4 Aralık Cuma',
       title: 'Hareket',
       description: 'Akşam saatlerinde Vize, Saray, Çerkezköy, Çorlu ve Tekirdağ’dan hareket. Gece yolculuğu.',
     },
     {
-      day: '28 Kasım Cumartesi',
+      day: '5 Aralık Cumartesi',
       title: 'Alaçatı – Çeşme – Seferihisar Mandalina Festivali',
       description:
         'Yol üzerinde kahvaltı (ekstra). Alaçatı sokakları ve serbest zaman. Çeşme çarşı, sahil ve Çeşme Kalesi (dışarıdan). Seferihisar Mandalina Festivali’nde serbest zaman. İzmir merkezdeki otelde akşam yemeği ve konaklama.',
     },
     {
-      day: '29 Kasım Pazar',
+      day: '6 Aralık Pazar',
       title: 'Tarihi Asansör – Konak – Saat Kulesi – Eski Foça',
       description:
         'Otelde kahvaltı. Dario Moreno Sokağı ve Tarihi Asansör. Konak Meydanı ve Saat Kulesi. Eski Foça’da yürüyüş, öğle yemeği (ekstra) ve serbest zaman. Dönüş.',
