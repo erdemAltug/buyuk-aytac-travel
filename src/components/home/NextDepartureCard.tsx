@@ -73,8 +73,14 @@ export default function NextDepartureCard({
           <p className="line-clamp-2 font-display text-lg font-semibold leading-snug">{shortTourName(tour.name)}</p>
           <p className="mt-1 text-sm text-white/70">{formatDateRange(tour.startDate, tour.endDate)}</p>
           <p className="mt-2 text-sm">
-            <span className="font-display text-xl font-bold">{formatTL(finalPrice(tour))}</span>
-            <span className="text-white/60"> / kişi</span>
+            {finalPrice(tour) > 0 ? (
+              <>
+                <span className="font-display text-xl font-bold">{formatTL(finalPrice(tour))}</span>
+                <span className="text-white/60"> / kişi</span>
+              </>
+            ) : (
+              <span className="font-semibold">{formatTL(0)}</span>
+            )}
           </p>
         </div>
       </div>

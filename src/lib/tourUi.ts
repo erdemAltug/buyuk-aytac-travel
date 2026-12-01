@@ -15,7 +15,15 @@ export function finalPrice(tour: Pick<ITour, 'price' | 'discountRate'>): number 
     : tour.price;
 }
 
+/** Fiyatı paylaşılmamış turlar 0 fiyatla kaydedilir ve "Fiyat için iletişime geçin" gösterilir */
+export const NO_PRICE_LABEL = 'Fiyat için iletişime geçin';
+
+export function hasPrice(tour: Pick<ITour, 'price'>): boolean {
+  return typeof tour.price === 'number' && tour.price > 0;
+}
+
 export function formatTL(value: number): string {
+  if (!value || value <= 0) return NO_PRICE_LABEL;
   return `${Math.round(value).toLocaleString('tr-TR')} ₺`;
 }
 

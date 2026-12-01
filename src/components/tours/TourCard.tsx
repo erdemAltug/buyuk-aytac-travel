@@ -131,8 +131,14 @@ export default function TourCard({ tour, priority = false, showWhatsApp = true, 
                 {hasDiscount && (
                   <span className="block text-xs text-slate-400 line-through">{formatTL(tour.price)}</span>
                 )}
-                <span className="font-display text-xl font-bold text-slate-900">{formatTL(price)}</span>
-                <span className="ml-1 text-xs text-slate-500">/ kişi</span>
+                {price > 0 ? (
+                  <>
+                    <span className="font-display text-xl font-bold text-slate-900">{formatTL(price)}</span>
+                    <span className="ml-1 text-xs text-slate-500">/ kişi</span>
+                  </>
+                ) : (
+                  <span className="text-sm font-semibold text-brand-700">{formatTL(0)}</span>
+                )}
               </div>
               {tour.duration && (
                 <span className="line-clamp-1 max-w-[50%] text-right text-xs font-medium text-slate-500">

@@ -71,13 +71,20 @@ export default function TourListing({ tours, category, eyebrow, title, descripti
     let list = month ? upcoming.filter((t) => monthKey(t.startDate) === month) : upcoming;
     if (sort !== 'date') {
       const dir = sort === 'price-asc' ? 1 : -1;
-      list = [...list].sort((a, b) => dir * (finalPrice(a) - finalPrice(b)));
+      // Fiyatı olmayanlar her iki sıralamada da sona
+      list = [...list].sort((a, b) => {
+        const pa = finalPrice(a);
+        const pb = finalPrice(b);
+        if (!pa || !pb) return (pa ? 0 : 1) - (pb ? 0 : 1);
+        return dir * (pa - pb);
+      });
     }
     return groupDepartures(list);
   }, [upcoming, month, sort]);
 
   const pastGroups = useMemo(() => groupDepartures(past), [past]);
-  const minPrice = upcoming.length ? Math.min(...upcoming.map(finalPrice)) : null;
+  const priced = upcoming.map(finalPrice).filter((p) => p > 0);
+  const minPrice = priced.length ? Math.min(...priced) : null;
 
   return (
     <main className="min-h-screen bg-sand-50 pb-20">

@@ -91,11 +91,14 @@ export default async function TourDetail({ params }: { params: Promise<{ slug: s
     'description': tour.description,
     'image': tour.image,
     'touristType': tour.tourType === 'domestic' ? 'Domestic' : 'International',
-    'offers': {
-      '@type': 'Offer',
-      'price': tour.discountRate ? Math.round(tour.price * (1 - tour.discountRate / 100)) : tour.price,
-      'priceCurrency': 'TRY'
-    },
+    // Fiyatı olmayan turda (0) yanlış "0 TL" teklifi yayınlama
+    ...(tour.price > 0 && {
+      'offers': {
+        '@type': 'Offer',
+        'price': tour.discountRate ? Math.round(tour.price * (1 - tour.discountRate / 100)) : tour.price,
+        'priceCurrency': 'TRY'
+      },
+    }),
     'location': {
       '@type': 'Place',
       'name': tour.destination,
@@ -378,20 +381,31 @@ export default async function TourDetail({ params }: { params: Promise<{ slug: s
               <div className="sticky top-24 space-y-4">
                 <div className="overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-slate-200/70">
                   <div className="p-6">
-                    <p className="text-sm text-slate-500">Kişi başı</p>
-                    <p className="mt-1 flex items-baseline gap-2">
-                      <span className="font-display text-4xl font-bold text-slate-900">{formatTL(price)}</span>
-                      {hasDiscount && <span className="text-lg text-slate-400 line-through">{formatTL(tour.price)}</span>}
-                    </p>
+                    {price > 0 ? (
+                      <>
+                        <p className="text-sm text-slate-500">Kişi başı</p>
+                        <p className="mt-1 flex items-baseline gap-2">
+                          <span className="font-display text-4xl font-bold text-slate-900">{formatTL(price)}</span>
+                          {hasDiscount && <span className="text-lg text-slate-400 line-through">{formatTL(tour.price)}</span>}
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="font-display text-2xl font-bold text-slate-900">{formatTL(0)}</p>
+                        <p className="mt-1 text-sm text-slate-500">Güncel fiyatı WhatsApp veya telefonla hemen iletelim.</p>
+                      </>
+                    )}
                     {dateLabel && (
                       <div className="mt-4 flex items-center justify-between rounded-2xl bg-sand-50 px-4 py-3 text-sm">
                         <span className="text-slate-500">Tarih</span>
                         <span className="font-semibold text-slate-900">{dateLabel}</span>
                       </div>
                     )}
-                    <div className="mt-4">
-                      <PriceCalculator tour={tour} />
-                    </div>
+                    {price > 0 && (
+                      <div className="mt-4">
+                        <PriceCalculator tour={tour} />
+                      </div>
+                    )}
                     <div className="mt-5 flex items-center gap-2">
                       <div className="min-w-0 flex-1">
                         <ReservationButton tourName={tour.name} tourSlug={tour.slug} tourPrice={price} source="detail" />
@@ -469,7 +483,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       : tour.description;
       
     // Tur tipine ve özelliklerine göre anahtar kelimeleri ayarla - Çerkezköy odaklı
-    const keywordString = `${tour.name}, ${tour.destination}, çerkezköy tur, çerkezköy'den tur, ${tour.duration}, ${tour.price} TL, ${tour.accommodationType === 'with_accommodation' ? 'konaklamalı tur' : 'günübirlik gezi'}, ${tour.tourType === 'domestic' ? 'yurtiçi tur' : 'yurtdışı tur'}, trakya turları, büyük aytaç travel`;
+    const keywordString = `${tour.name}, ${tour.destination}, çerkezköy tur, çerkezköy'den tur, ${tour.duration},${tour.price > 0 ? ` ${tour.price} TL,` : ''} ${tour.accommodationType === 'with_accommodation' ? 'konaklamalı tur' : 'günübirlik gezi'}, ${tour.tourType === 'domestic' ? 'yurtiçi tur' : 'yurtdışı tur'}, trakya turları, büyük aytaç travel`;
 
     const { toAbsoluteUrl, SITE_URL } = await import('@/lib/seo');
     const ogImage = toAbsoluteUrl(tour.image);

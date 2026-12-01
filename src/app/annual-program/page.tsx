@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { formatTL } from '@/lib/tourUi';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getTours } from '@/services/tourService';
@@ -194,7 +195,7 @@ export default function AnnualProgramPage() {
                       </div>
                       <div className="mt-4 md:mt-0 text-right">
                         <span className="text-gray-500 text-sm">Başlangıç Fiyatı</span>
-                        <p className="text-2xl font-bold text-blue-600">{tour.price.toLocaleString('tr-TR')} ₺</p>
+                        <p className="text-2xl font-bold text-blue-600">{formatTL(tour.price)}</p>
                         <p className="text-gray-500 text-sm">{tour.duration}</p>
                       </div>
                     </div>

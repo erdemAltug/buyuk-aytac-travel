@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { formatTL } from '@/lib/tourUi';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getTours } from '@/services/tourService';
@@ -96,7 +97,7 @@ export default function TekirgagToursPage() {
                   <h3 className="text-lg font-bold text-gray-900 mb-2">{tour.name}</h3>
                   <p className="text-gray-600 text-sm mb-4 line-clamp-2">{tour.description}</p>
                   <div className="flex justify-between items-center">
-                    <span className="text-blue-600 font-bold">{tour.price.toLocaleString('tr-TR')} ₺</span>
+                    <span className="text-blue-600 font-bold">{formatTL(tour.price)}</span>
                     <Link 
                       href={`/tours/${tour.slug}`}
                       className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-2 px-4 rounded transition-colors"

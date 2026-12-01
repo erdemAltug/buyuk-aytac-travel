@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { formatTL } from '@/lib/tourUi';
 import Image from 'next/image';
 import { redirect } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -56,7 +57,7 @@ export default async function FavorilerimPage() {
                 <div className="p-4">
                   <h2 className="font-semibold text-slate-900 line-clamp-2">{tour.name}</h2>
                   <p className="mt-1 text-sm font-medium text-blue-700">
-                    {tour.price?.toLocaleString('tr-TR')} ₺
+                    {formatTL(tour.price ?? 0)}
                   </p>
                 </div>
               </Link>
