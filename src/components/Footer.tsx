@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { openConsentBanner } from '@/lib/consent';
+import NewsletterBox from '@/components/NewsletterBox';
 import { ChevronRightIcon } from '@heroicons/react/24/outline';
 import type { ITour } from '@/types/tour';
 import { getCurrentYear } from '@/lib/formatDate';
@@ -212,6 +213,10 @@ export default function Footer() {
             })
           }}
         />
+        <div className="mb-14">
+          <NewsletterBox variant="footer" source="footer" />
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10">
           <div className="mb-10 md:mb-0">
             <div className="flex items-center mb-6">

@@ -10,6 +10,7 @@ import TourReviews from '@/components/tours/TourReviews';
 import TourCard, { WhatsAppIcon } from '@/components/tours/TourCard';
 import MobileBookingBar from '@/components/tours/MobileBookingBar';
 import ShareButtons from '@/components/tours/ShareButtons';
+import NewsletterBox from '@/components/NewsletterBox';
 import RecentlyViewed, { TrackTourView } from '@/components/RecentlyViewed';
 import TrackEvent from '@/components/TrackEvent';
 import { getRelatedTours } from '@/lib/homeData';
@@ -355,6 +356,14 @@ export default async function TourDetail({ params }: { params: Promise<{ slug: s
                   )}
                 </div>
               </section>
+
+              {!upcoming && tour.startDate && (
+                <NewsletterBox
+                  source="tour_past"
+                  title="Bu turun yeni tarihi açılınca haber verelim"
+                  description="Yeni tarih ve yeni turlar eklendiğinde e-postayla ilk siz öğrenin."
+                />
+              )}
 
               <div id="reviews" className="scroll-mt-36">
                 <TourReviews tourId={String(tour._id)} tourSlug={tour.slug} />

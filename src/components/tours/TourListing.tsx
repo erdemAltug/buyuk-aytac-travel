@@ -4,6 +4,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import type { ITour } from '@/types/tour';
 import TourCard, { WhatsAppIcon } from '@/components/tours/TourCard';
+import NewsletterBox from '@/components/NewsletterBox';
 import {
   finalPrice,
   groupDepartures,
@@ -259,6 +260,10 @@ export default function TourListing({ tours, category, eyebrow, title, descripti
             )}
           </section>
         )}
+
+        <div className="mt-14">
+          <NewsletterBox source={`listing_${category}`} />
+        </div>
 
         {children}
 

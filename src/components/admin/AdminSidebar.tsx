@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { HomeIcon, GlobeAltIcon, DocumentTextIcon, XMarkIcon, TicketIcon, ChatBubbleLeftRightIcon, UsersIcon } from '@heroicons/react/24/outline';
+import { HomeIcon, GlobeAltIcon, DocumentTextIcon, XMarkIcon, TicketIcon, ChatBubbleLeftRightIcon, UsersIcon, EnvelopeIcon } from '@heroicons/react/24/outline';
 
 interface AdminSidebarProps {
   isOpen?: boolean;
@@ -26,6 +26,7 @@ export default function AdminSidebar({ isOpen = true, onClose }: AdminSidebarPro
     { name: 'Rezervasyonlar', href: '/admin/reservations', icon: TicketIcon },
     { name: 'Yorumlar', href: '/admin/reviews', icon: ChatBubbleLeftRightIcon },
     { name: 'Kullanıcılar', href: '/admin/users', icon: UsersIcon },
+    { name: 'Bülten Aboneleri', href: '/admin/subscribers', icon: EnvelopeIcon },
     { name: 'Blog', href: '/admin/blogs', icon: DocumentTextIcon },
   ];
 
