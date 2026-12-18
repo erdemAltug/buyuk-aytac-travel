@@ -112,6 +112,46 @@ ${KAPANIS}`,
     ],
   },
 
+  {
+    ...base,
+    name: 'Sıra Gecesi Eğlencesi - 16 Ocak 2027',
+    slug: 'sira-gecesi-eglencesi-16-ocak-2027',
+    description: `Canlı müzik eşliğinde lezzet dolu bir Sıra Gecesi için İstanbul'a gidiyoruz!
+
+Mehmet Çimen ve ekibinin canlı performansıyla geleneksel Sıra Gecesi eğlencesi. Organizasyon İstanbul'da düzenlenmektedir.
+
+Menü:
+• Havuç tarator, haydari, şakşuka, atom
+• Çoban salata
+• Çiğ köfte, içli köfte, fındık lahmacun
+• Karışık kebap
+• Fırın sütlaç veya fıstıklı kadayıf
+• Meşrubat, sınırsız çay ve su
+
+${KALKIS}
+
+${KAPANIS}`,
+    image: `${R2}/sira-gecesi-16-ocak-2027.jpg`,
+    price: 2600,
+    destination: 'İstanbul, Sıra Gecesi',
+    startDate: new Date('2027-01-16'),
+    endDate: new Date('2027-01-16'),
+    includedServices: [
+      'Lüks otobüs ile gidiş-dönüş ulaşım',
+      'Sıra Gecesi menüsü (meşrubat, sınırsız çay ve su dahil)',
+      'Mehmet Çimen ve ekibi canlı performans',
+      '1618 Nolu Turizm Kanununa Göre Zorunlu Seyahat Sigortası',
+    ],
+    excludedServices: ['Menü dışı içecekler', 'Kişisel harcamalar'],
+    program: [
+      {
+        day: '16 Ocak Cumartesi',
+        title: 'İstanbul – Sıra Gecesi',
+        description: 'Saray, Çerkezköy, Çorlu ve Silivri’den hareket. İstanbul’da canlı müzik eşliğinde Sıra Gecesi ve akşam yemeği. Dönüş.',
+      },
+    ],
+  },
+
   uludag(23, `${R2}/bursa-uludag-gunubirlik-23-ocak-2027.jpg`),
 ];
 
