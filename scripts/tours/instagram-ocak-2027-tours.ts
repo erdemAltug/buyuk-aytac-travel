@@ -102,7 +102,7 @@ ${KAPANIS}`,
     startDate: new Date('2027-01-10'),
     endDate: new Date('2027-01-10'),
     includedServices: DAY_INCLUDED,
-    excludedServices: ['Ormanya ve Cam Teras giriş ücretleri', 'Tüm yemekler', 'Kişisel harcamalar'],
+    excludedServices: ['Cam Teras giriş ücreti (varsa)', 'Tüm yemekler', 'Kişisel harcamalar'],
     program: [
       {
         day: '10 Ocak Pazar',

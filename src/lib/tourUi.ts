@@ -15,6 +15,16 @@ export function finalPrice(tour: Pick<ITour, 'price' | 'discountRate'>): number 
     : tour.price;
 }
 
+/** Tüm turlarda 4–12 yaş çocuklara kişi başı fiyattan düşülen tutar */
+export const CHILD_DISCOUNT_TL = 200;
+export const CHILD_AGE_LABEL = '4–12 yaş';
+
+/** Çocuk fiyatı (indirimli fiyattan 200 ₺ düşülür). Fiyatı olmayan turda 0. */
+export function childPrice(tour: Pick<ITour, 'price' | 'discountRate'>): number {
+  const p = finalPrice(tour);
+  return p > 0 ? Math.max(p - CHILD_DISCOUNT_TL, 0) : 0;
+}
+
 /** Fiyatı paylaşılmamış turlar 0 fiyatla kaydedilir ve "Fiyat için iletişime geçin" gösterilir */
 export const NO_PRICE_LABEL = 'Fiyat için iletişime geçin';
 

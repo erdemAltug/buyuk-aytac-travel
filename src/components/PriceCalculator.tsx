@@ -4,6 +4,7 @@
 // buradaki eski "Rezervasyon Yap" formu talebi hiçbir yere göndermiyordu, kaldırıldı.
 
 import { useState, useEffect } from 'react';
+import { CHILD_AGE_LABEL, CHILD_DISCOUNT_TL, childPrice, finalPrice } from '@/lib/tourUi';
 import { ITour } from '@/models/Tour';
 
 // Fiyat hesaplama için arayüz
@@ -21,36 +22,24 @@ export default function PriceCalculator({ tour }: PriceCalculatorProps) {
   // Fiyat hesaplama fonksiyonu
   useEffect(() => {
     const calculatePrice = () => {
-      // Baz fiyat (kişi başı)
-      const basePrice = tour.price;
-      
-      const adultTotalPrice = basePrice * adultCount;
-      const childTotalPrice = basePrice * childCount;
-      
+      // Kampanyalı turda indirimli fiyat; 4–12 yaş çocuk 200 ₺ indirimli
+      const adultTotalPrice = finalPrice(tour) * adultCount;
+      const childTotalPrice = childPrice(tour) * childCount;
+
       // Ek hizmetlerin toplam fiyatı
-      const additionalServicesTotal = tour.additionalServices 
+      const additionalServicesTotal = tour.additionalServices
         ? selectedAdditionalServices.reduce((total, serviceId) => {
             const service = tour.additionalServices?.find(s => s.name === serviceId);
             return total + (service ? service.price : 0);
           }, 0)
         : 0;
-      
-      // 4+ kişi için grup indirimi
-      let groupDiscount = 0;
-      if ((adultCount + childCount) >= 4) {
-        groupDiscount = 0.05; // %5 indirim
-      }
-      
-      // Toplam tutar hesaplanması
-      const subtotal = adultTotalPrice + childTotalPrice;
-      const discountAmount = subtotal * groupDiscount;
-      const finalTotal = subtotal - discountAmount + additionalServicesTotal;
-      
+
+      const finalTotal = adultTotalPrice + childTotalPrice + additionalServicesTotal;
       setTotalPrice(finalTotal);
     };
     
     calculatePrice();
-  }, [adultCount, childCount, selectedAdditionalServices, tour.price, tour.additionalServices]);
+  }, [adultCount, childCount, selectedAdditionalServices, tour]);
 
   // Yetişkin sayısı değişikliği
   const handleAdultCountChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -88,7 +77,7 @@ export default function PriceCalculator({ tour }: PriceCalculatorProps) {
           
           <div>
             <label htmlFor="childCount" className="block text-sm font-medium text-gray-700 mb-2">
-              Çocuk Sayısı (0-12 yaş)
+              Çocuk Sayısı ({CHILD_AGE_LABEL})
             </label>
             <select
               id="childCount"
@@ -108,27 +97,20 @@ export default function PriceCalculator({ tour }: PriceCalculatorProps) {
           <div className="space-y-3">
             <div className="flex justify-between items-center">
               <span className="text-sm text-gray-600">Kişi Başı Fiyat:</span>
-              <span className="font-semibold text-lg text-blue-600">₺{tour.price.toLocaleString('tr-TR')}</span>
+              <span className="font-semibold text-lg text-blue-600">₺{finalPrice(tour).toLocaleString('tr-TR')}</span>
             </div>
             
             {adultCount > 0 && (
               <div className="flex justify-between items-center">
                 <span className="text-sm text-gray-600">{adultCount} Yetişkin:</span>
-                <span className="font-semibold text-blue-600">₺{(adultCount * tour.price).toLocaleString('tr-TR')}</span>
+                <span className="font-semibold text-blue-600">₺{(adultCount * finalPrice(tour)).toLocaleString('tr-TR')}</span>
               </div>
             )}
             
             {childCount > 0 && (
               <div className="flex justify-between items-center">
-                <span className="text-sm text-gray-600">{childCount} Çocuk:</span>
-                <span className="font-semibold text-blue-600">₺{Math.round(childCount * tour.price * 0.7).toLocaleString('tr-TR')}</span>
-              </div>
-            )}
-            
-            {(adultCount + childCount) >= 4 && (
-              <div className="flex justify-between items-center text-green-700">
-                <span className="text-sm">Grup İndirimi (5%):</span>
-                <span className="font-semibold">-₺{Math.round(((adultCount * tour.price) + (childCount * tour.price * 0.7)) * 0.05).toLocaleString('tr-TR')}</span>
+                <span className="text-sm text-gray-600">{childCount} Çocuk ({CHILD_AGE_LABEL}, kişi başı {CHILD_DISCOUNT_TL} ₺ indirimli):</span>
+                <span className="font-semibold text-blue-600">₺{(childCount * childPrice(tour)).toLocaleString('tr-TR')}</span>
               </div>
             )}
             
