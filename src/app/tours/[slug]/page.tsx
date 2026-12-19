@@ -14,7 +14,7 @@ import NewsletterBox from '@/components/NewsletterBox';
 import RecentlyViewed, { TrackTourView } from '@/components/RecentlyViewed';
 import TrackEvent from '@/components/TrackEvent';
 import { getRelatedTours } from '@/lib/homeData';
-import { daysUntil, finalPrice, formatDateRange, formatTL, isUpcoming, tourWhatsappLink } from '@/lib/tourUi';
+import { CHILD_AGE_LABEL, childPrice, daysUntil, finalPrice, formatDateRange, formatTL, isUpcoming, tourWhatsappLink } from '@/lib/tourUi';
 
 // Tur sayfaları için Server Component kullanımı
 export async function generateStaticParams() {
@@ -396,6 +396,9 @@ export default async function TourDetail({ params }: { params: Promise<{ slug: s
                         <p className="mt-1 flex items-baseline gap-2">
                           <span className="font-display text-4xl font-bold text-slate-900">{formatTL(price)}</span>
                           {hasDiscount && <span className="text-lg text-slate-400 line-through">{formatTL(tour.price)}</span>}
+                        </p>
+                        <p className="mt-1 text-sm text-slate-600">
+                          {CHILD_AGE_LABEL} çocuk: <strong className="text-slate-900">{formatTL(childPrice(tour))}</strong>
                         </p>
                       </>
                     ) : (
